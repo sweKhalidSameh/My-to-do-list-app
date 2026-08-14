@@ -15,7 +15,9 @@ class TaskCubit extends Cubit<TaskState> {
       title: title,
       isCompleted: false,
     );
-    emit(UpdateTask(tasksList: List.from(state.tasksList)..add(model)));
+    if (title != "") {
+      emit(UpdateTask(tasksList: List.from(state.tasksList)..add(model)));
+    }
   }
 
   void removeTask(String id) {
@@ -35,5 +37,9 @@ class TaskCubit extends Cubit<TaskState> {
       }
     }).toList();
     emit(UpdateTask(tasksList: newList));
+  }
+
+  void editTask() {
+    //ToDo: Implement soon!!
   }
 }
